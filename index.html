@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Turn transcripts into structured meeting minutes locally. Manual entry plus AI summarization with your own key. Action items, CSV/JSON export, stats. No servers, no accounts, no telemetry." />
+  <title>MeetMinutes — AI meeting minutes, local & one-time</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+  <meta name="theme-color" content="#0e7490" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body data-theme="light">
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-44.svg" alt="" width="28" height="28" />
+      <div>
+        <h1>MeetMinutes</h1>
+        <p class="tagline">AI meeting minutes, local & one-time</p>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+  </header>
+
+  <main id="module-mount"></main>
+
+  <footer>
+    <p class="muted">MeetMinutes — AI meeting minutes, local & one-time. All data stays on your device.</p>
+  </footer>
+
+  <script>window.PRODUCT_CONFIG = {
+  "name": "MeetMinutes",
+  "modules": ["db", "stats", "csv-export", "gemini-extract", "settings", "limit", "meetings"],
+  "primaryTab": "meetings",
+  "modulesCfg": {
+    "db": { "name": "meetminutes", "version": 1, "stores": [{ "name": "meetings", "keyPath": "id", "autoIncrement": true, "indexes": [{ "name": "date", "keyPath": "date" }, { "name": "source", "keyPath": "source" }] }] },
+    "stats": { "source": "meetings", "metrics": [{ "key": "count", "label": "Meeting notes", "op": "count" }] },
+    "csv-export": { "columns": ["title", "date", "summary", "actionItems", "source", "createdAt"], "source": "meetings", "fileName": "meeting-notes.csv", "jsonFileName": "meeting-notes.json" },
+    "settings": { "storageKey": "meetminutes_ai_key", "providers": [{ "id": "gemini", "label": "Gemini", "supported": true }, { "id": "openai", "label": "OpenAI", "supported": false }, { "id": "anthropic", "label": "Anthropic", "supported": false }] },
+    "limit": { "prefix": "meetminutes_ai_", "max": 20 }
+  },
+  "ai": { "prompt": "You are a meeting-minutes assistant. Given a raw transcript or notes, write a structured summary. Respond with JSON only: {\"title\": string, \"summary\": string, \"actionItems\": [string]}. Each action item is one line, optionally with owner and due date. Use an empty array when there are no action items. Do not invent values. JSON only.", "required": ["title", "summary"], "mock": { "title": "Client Kickoff — Q1", "summary": "Agreed scope and timeline. Next steps: wireframe review, content inventory, weekly check-ins.", "actionItems": ["Send contract to Jane | Jane | 2026-01-15", "Deliver wireframes | Alex | 2026-01-22"] } },
+  "about": { "name": "MeetMinutes", "body": "<p>MeetMinutes is a local meeting-minutes tool. Capture meeting notes, summarize transcripts with AI (your own key), track action items, and export CSV/JSON. No servers, no accounts, no telemetry — all data stays on your device.</p><h3>AI</h3><p>AI summarization uses a bring-your-own-key model: requests go directly from your browser to Gemini. We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Limits</h3><p>Free plan allows up to 10 manual meeting notes and 20 AI generations per month (soft limit). Pro removes the limits.</p>" },
+  "vendorFsrs": false
+};
+</script>
+  <script type="module" src="js/boot.js"></script>
+</body>
+</html>

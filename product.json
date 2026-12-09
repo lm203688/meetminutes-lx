@@ -1,0 +1,34 @@
+{
+  "name": "MeetMinutes",
+  "shortName": "MeetMinutes",
+  "tagline": "AI meeting minutes, local & one-time",
+  "description": "Turn transcripts into structured meeting minutes locally. Manual entry plus AI summarization with your own key. Action items, CSV/JSON export, stats. No servers, no accounts, no telemetry.",
+  "theme": "#0e7490",
+  "category": "Productivity",
+  "price": "19",
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "doc",
+  "free": { "text": "Manual meeting notes (up to 10/month) + AI summarization (up to 20/month)", "aiLimit": "up to 20 AI generations per month" },
+  "pro": { "text": "Everything in Free, no monthly limits", "price": "$19 once" },
+  "features": ["Meeting note CRUD: title, date, transcript, summary, action items", "AI summarization with your own Gemini key — review before saving", "Action items: one per line, with owner and due date", "Stats: meeting count and by-source breakdown", "CSV / JSON export in clean columns", "IndexedDB local storage — zero upload", "Installable PWA (Windows, macOS, Linux, Android, iOS browsers)"],
+  "facts": [
+    { "label": "Storage", "value": "100% on-device (IndexedDB), zero upload" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini — we are not in the middle" },
+    { "label": "Export", "value": "CSV + JSON in clean columns" },
+    { "label": "Price", "value": "$19 one-time (Pro); Free tier with soft monthly limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": { "title": "MeetMinutes vs meeting-AI subscriptions", "headers": ["MeetMinutes", "Meeting AI subscriptions"], "rows": [["$19 once", "$100-200/yr"], ["100% local", "Cloud + account required"], ["Unlimited length (local)", "Monthly minute caps"]] },
+  "faq": [
+    { "q": "Where is my data stored?", "a": "On your device in IndexedDB. Nothing is uploaded." },
+    { "q": "Does it use AI?", "a": "Yes — AI summarization with your own Gemini key. Requests go directly from your browser to Google; we are not in the middle." },
+    { "q": "Is there a free version?", "a": "Yes — manual meeting notes (up to 10/month) and AI summarization (up to 20/month) are free. Pro removes the limits." },
+    { "q": "What does Pro cost?", "a": "$19 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + local-first privacy + BYOK AI summarization.",
+  "keywords": ["meeting notes", "meeting minutes", "transcript", "summarize", "local", "offline", "privacy", "ai minutes"],
+  "jsonldType": "SoftwareApplication",
+  "social": "MeetMinutes: turn transcripts into structured minutes locally with AI, $19 once, zero upload.",
+  "ai": "Google Gemini (bring your own key)"
+}

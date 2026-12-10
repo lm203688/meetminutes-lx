@@ -11,7 +11,15 @@
   "iconShape": "doc",
   "free": { "text": "Manual meeting notes (up to 10/month) + AI summarization (up to 20/month)", "aiLimit": "up to 20 AI generations per month" },
   "pro": { "text": "Everything in Free, no monthly limits", "price": "$19 once" },
-  "features": ["Meeting note CRUD: title, date, transcript, summary, action items", "AI summarization with your own Gemini key — review before saving", "Action items: one per line, with owner and due date", "Stats: meeting count and by-source breakdown", "CSV / JSON export in clean columns", "IndexedDB local storage — zero upload", "Installable PWA (Windows, macOS, Linux, Android, iOS browsers)"],
+  "features": [
+    "Meeting note CRUD: title, date, transcript, summary, action items",
+    "AI summarization with your own Gemini key — review before saving",
+    "Action items: one per line, with owner and due date",
+    "Stats: meeting count and by-source breakdown",
+    "CSV / JSON export in clean columns",
+    "IndexedDB local storage — zero upload",
+    "Installable PWA (Windows, macOS, Linux, Android, iOS browsers)"
+  ],
   "facts": [
     { "label": "Storage", "value": "100% on-device (IndexedDB), zero upload" },
     { "label": "AI", "value": "Bring-your-own-key Gemini — we are not in the middle" },
@@ -19,7 +27,15 @@
     { "label": "Price", "value": "$19 one-time (Pro); Free tier with soft monthly limits" },
     { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
   ],
-  "comparison": { "title": "MeetMinutes vs meeting-AI subscriptions", "headers": ["MeetMinutes", "Meeting AI subscriptions"], "rows": [["$19 once", "$100-200/yr"], ["100% local", "Cloud + account required"], ["Unlimited length (local)", "Monthly minute caps"]] },
+  "comparison": {
+    "title": "MeetMinutes vs meeting-AI subscriptions",
+    "headers": ["MeetMinutes", "Meeting AI subscriptions"],
+    "rows": [
+      ["$19 once", "$100-200/yr"],
+      ["100% local", "Cloud + account required"],
+      ["Unlimited length (local)", "Monthly minute caps"]
+    ]
+  },
   "faq": [
     { "q": "Where is my data stored?", "a": "On your device in IndexedDB. Nothing is uploaded." },
     { "q": "Does it use AI?", "a": "Yes — AI summarization with your own Gemini key. Requests go directly from your browser to Google; we are not in the middle." },

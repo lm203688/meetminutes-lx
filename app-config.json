@@ -1,6 +1,15 @@
 {
   "name": "MeetMinutes",
-  "modules": ["db", "stats", "csv-export", "gemini-extract", "settings", "limit", "meetings"],
+  "modules": [
+    "pro",
+    "db",
+    "stats",
+    "csv-export",
+    "gemini-extract",
+    "settings",
+    "limit",
+    "meetings"
+  ],
   "primaryTab": "meetings",
   "modulesCfg": {
     "db": {
@@ -12,8 +21,14 @@
           "keyPath": "id",
           "autoIncrement": true,
           "indexes": [
-            { "name": "date", "keyPath": "date" },
-            { "name": "source", "keyPath": "source" }
+            {
+              "name": "date",
+              "keyPath": "date"
+            },
+            {
+              "name": "source",
+              "keyPath": "source"
+            }
           ]
         }
       ]
@@ -21,11 +36,22 @@
     "stats": {
       "source": "meetings",
       "metrics": [
-        { "key": "count", "label": "Meeting notes", "op": "count" }
+        {
+          "key": "count",
+          "label": "Meeting notes",
+          "op": "count"
+        }
       ]
     },
     "csv-export": {
-      "columns": ["title", "date", "summary", "actionItems", "source", "createdAt"],
+      "columns": [
+        "title",
+        "date",
+        "summary",
+        "actionItems",
+        "source",
+        "createdAt"
+      ],
       "source": "meetings",
       "fileName": "meeting-notes.csv",
       "jsonFileName": "meeting-notes.json"
@@ -33,25 +59,49 @@
     "settings": {
       "storageKey": "meetminutes_ai_key",
       "providers": [
-        { "id": "gemini", "label": "Gemini", "supported": true },
-        { "id": "openai", "label": "OpenAI", "supported": false },
-        { "id": "anthropic", "label": "Anthropic", "supported": false }
+        {
+          "id": "gemini",
+          "label": "Gemini",
+          "supported": true
+        },
+        {
+          "id": "openai",
+          "label": "OpenAI",
+          "supported": false
+        },
+        {
+          "id": "anthropic",
+          "label": "Anthropic",
+          "supported": false
+        }
       ]
     },
-    "limit": { "prefix": "meetminutes_ai_", "max": 20 }
+    "limit": {
+      "prefix": "meetminutes_ai_",
+      "max": 20
+    }
   },
   "ai": {
     "prompt": "You are a meeting-minutes assistant. Given a raw transcript or notes, write a structured summary. Respond with JSON only: {\"title\": string, \"summary\": string, \"actionItems\": [string]}. Each action item is one line, optionally with owner and due date. Use an empty array when there are no action items. Do not invent values. JSON only.",
-    "required": ["title", "summary"],
+    "required": [
+      "title",
+      "summary"
+    ],
     "mock": {
       "title": "Client Kickoff — Q1",
       "summary": "Agreed scope and timeline. Next steps: wireframe review, content inventory, weekly check-ins.",
-      "actionItems": ["Send contract to Jane | Jane | 2026-01-15", "Deliver wireframes | Alex | 2026-01-22"]
+      "actionItems": [
+        "Send contract to Jane | Jane | 2026-01-15",
+        "Deliver wireframes | Alex | 2026-01-22"
+      ]
     }
   },
   "about": {
     "name": "MeetMinutes",
     "body": "<p>MeetMinutes is a local meeting-minutes tool. Capture meeting notes, summarize transcripts with AI (your own key), track action items, and export CSV/JSON. No servers, no accounts, no telemetry — all data stays on your device.</p><h3>AI</h3><p>AI summarization uses a bring-your-own-key model: requests go directly from your browser to Gemini. We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Limits</h3><p>Free plan allows up to 10 manual meeting notes and 20 AI generations per month (soft limit). Pro removes the limits.</p>"
   },
-  "vendorFsrs": false
+  "vendorFsrs": false,
+  "buyoutLink": "https://snapmark-t3-checkout.pages.dev/?priceId=pri_01m9h8ncy363evv336g0maekn6",
+  "proKey": "meetminutes",
+  "proPrice": "$19"
 }
